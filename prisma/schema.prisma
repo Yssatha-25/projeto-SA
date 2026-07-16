@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Evento {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  data  String
+  local String
+  vagas Int
+}
+
+model PontoTuristico{
+  id Int @id @default(autoincrement())
+  nome String
+  cidade String
+  endereco String
+  bairro String
+  categoria String 
+  descricao String
+}
+
+model Restaurante{
+    id Int @id @default(autoincrement())
+  nome String
+  tempoEntrega String
+  retirada String
+  categoria String
+}
